@@ -661,17 +661,23 @@
                     transition: { duration: 0.8, delay: 1 },
                     className:
                       "relative z-10 mt-12 flex w-full flex-col items-center",
-                    children: (0, s.jsx)("figure", {
+                    children: (0, s.jsxs)("figure", {
                       className: "invitation-photo",
-                      children: (0, s.jsx)("img", {
-                        src: "/assets/anthea-arun-portrait.jpg",
-                        alt: "Anthea and Arun",
-                        width: 2774,
-                        height: 4160,
-                        loading: "lazy",
-                        decoding: "async",
-                        className: "invitation-photo-image",
-                      }),
+                      children: [
+                        (0, s.jsx)("img", {
+                          src: "/assets/anthea-arun-portrait.jpg",
+                          alt: "Anthea and Arun",
+                          width: 2774,
+                          height: 4160,
+                          loading: "lazy",
+                          decoding: "async",
+                          className: "invitation-photo-image",
+                        }),
+                        (0, s.jsx)("figcaption", {
+                          className: "invitation-photo-caption",
+                          children: "Fixation ∞ 29/11/2026",
+                        }),
+                      ],
                     }),
                   }),
                   (0, s.jsx)(VenueMap, {"label":"Engagement & reception","title":"Holy Family Roman Catholic Church","address":"Mukkad, Kollam","href":"https://maps.app.goo.gl/9XNfZS7HpaZpu4T96","embed":"https://www.google.com/maps?q=8.9303737,76.5599173&z=16&output=embed","action":"Directions to engagement"}),

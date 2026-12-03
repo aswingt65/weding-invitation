@@ -51,6 +51,8 @@ for (const number of ['9207148109', '9446590351', '9497816261', '9497331582']) {
   assert.ok(html.includes(`tel:+91${number}`), `Missing separate call link: ${number}`);
 }
 assert.match(html, /<link\b(?=[^>]*rel="icon")(?=[^>]*href="\/assets\/angel-silhouette\.png")[^>]*>/, 'Missing angel favicon');
+assert.ok(html.includes('Fixation &infin; 29/11/2026'), 'Initial HTML missing portrait caption');
+assert.ok(client.includes('Fixation ∞ 29/11/2026'), 'Client code missing portrait caption');
 await fs.access('dist/assets/anthea-arun-portrait.jpg');
 console.log(`Verified ${manifest.resources.length} reference files and ${Object.keys(images).length} image variants; all present in the build.`);
 console.log('Verified customized content, separate venue links, phone links, and India-time countdown targets.');
