@@ -827,6 +827,31 @@ function GroomAtmosphere({ open }) {
     ]
   });
 }
+function GroomPetals() {
+  const [visible, setVisible] = i.useState(false);
+  i.useEffect(() => {
+    const timer = window.setTimeout(() => setVisible(true), 2200);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!visible) return null;
+  const shades = [['#fff9e9', '#d6bfa0'], ['#fff0ec', '#d7a5a1'], ['#f5ede1', '#c6b092']];
+  return (0,s.jsx)('div', {
+    className:'groom-petals', 'aria-hidden':true,
+    children:Array.from({length:18}, (_, index) => (0,s.jsx)('span', {
+      className:'groom-petal-path',
+      style:{left:(3+(index*37)%94)+'%',
+        '--petal-size':(14+(index%5)*2)+'px',
+        '--petal-duration':(17+(index%6)*2)+'s',
+        '--petal-delay':(-index*4.7)+'s',
+        '--petal-sway':(index%2 ? 24 : -24)+'px',
+        '--petal-turn':(index%2 ? 1 : -1),
+        '--petal-flutter':(7+(index%4)*2)+'s',
+        '--petal-light':shades[index%3][0],
+        '--petal-shade':shades[index%3][1]},
+      children:(0,s.jsx)('span',{className:'groom-petal'})
+    },index))
+  });
+}
 function GroomReveal() {
   const [visible,setVisible]=i.useState(true);
   i.useEffect(()=>{
@@ -1205,6 +1230,7 @@ function GroomReveal() {
               }),
               (0, s.jsx)(P, { isOpen: e }),
               (0,s.jsx)(GroomAtmosphere, {open:e}),
+              e && (0,s.jsx)(GroomPetals, {}),
               (0, s.jsx)(g, { isOpen: e }),
             ],
           })

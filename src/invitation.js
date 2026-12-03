@@ -453,6 +453,7 @@
                 (0, s.jsx)("p", { className: "venue-location-label", children: venue.label }),
                 venue.intro && (0, s.jsx)("p", { className: "venue-location-intro", children: venue.intro }),
                 (0, s.jsx)("h3", { className: "venue-location-name", children: venue.title }),
+                venue.time && (0, s.jsx)("p", { className: "venue-location-time", children: venue.time }),
                 (0, s.jsx)("p", { className: "venue-location-address", children: venue.address }),
               ],
             }),
@@ -653,40 +654,26 @@
                         }),
                       ],
                     }),
-                  /* Sample family-meeting photo and caption retained for later replacement.
-(0, s.jsxs)(c.P.div, {
+                  (0, s.jsx)(c.P.div, {
                     initial: { opacity: 0, y: 20 },
                     whileInView: t ? { opacity: 1, y: 0 } : {},
                     viewport: { once: !0 },
                     transition: { duration: 0.8, delay: 1 },
                     className:
-                      "relative z-10 mt-12 flex flex-col items-center text-center border-t border-accent/10 pt-12",
-                    children: [
-                      (0, s.jsx)("div", {
-                        className:
-                          "relative w-full max-w-md aspect-[4/3] mb-8 overflow-hidden rounded-2xl border-2 border-accent/20 shadow-xl",
-                        children: (0, s.jsx)(n.default, {
-                          src: "/proposel.jpeg",
-                          alt: "Families meeting",
-                          fill: !0,
-                          className: "object-cover",
-                          referrerPolicy: "no-referrer",
-                        }),
+                      "relative z-10 mt-12 flex w-full flex-col items-center",
+                    children: (0, s.jsx)("figure", {
+                      className: "invitation-photo",
+                      children: (0, s.jsx)("img", {
+                        src: "/assets/anthea-arun-portrait.jpg",
+                        alt: "Anthea and Arun",
+                        width: 2774,
+                        height: 4160,
+                        loading: "lazy",
+                        decoding: "async",
+                        className: "invitation-photo-image",
                       }),
-                      (0, s.jsx)("h3", {
-                        className:
-                          "mb-4 font-sans text-sm font-bold tracking-[0.3em] text-accent uppercase",
-                        children: "Sunday, November 9,2025",
-                      }),
-                      (0, s.jsx)("p", {
-                        className:
-                          "font-serif text-xl sm:text-2xl text-foreground max-w-lg leading-relaxed italic",
-                        children:
-                          '"On this day our families met, a day blessed by the Almighty"',
-                      }),
-                    ],
-                  })
-                  */
+                    }),
+                  }),
                   (0, s.jsx)(VenueMap, {"label":"Engagement & reception","title":"Holy Family Roman Catholic Church","address":"Mukkad, Kollam","href":"https://maps.app.goo.gl/9XNfZS7HpaZpu4T96","embed":"https://www.google.com/maps?q=8.9303737,76.5599173&z=16&output=embed","action":"Directions to engagement"}),
                 ],
               }),
@@ -1271,7 +1258,7 @@
                               className: "wedding-venue-grid",
                               children: [
                                 (0, s.jsx)(VenueMap, {"label":"Wedding church","title":"Trinity Medical College Church","address":"Thiruvananthapuram","href":"https://maps.app.goo.gl/gGeWqZYqqkfbE4QLA","embed":"https://www.google.com/maps?q=8.5173548,76.9318288&z=16&output=embed","action":"Directions to church"}),
-                                (0, s.jsx)(VenueMap, {"label":"Reception venue","intro":"Reception to follow at the","title":"Sooryaprabha Convention Centre","address":"Mannanthala, Thiruvananthapuram","href":"https://maps.app.goo.gl/dwpdAW2Uzjs1xFCW9","embed":"https://www.google.com/maps?q=8.565688,76.9440848&z=16&output=embed","action":"Directions to reception"})
+                                (0, s.jsx)(VenueMap, {"label":"Reception venue","intro":"Reception to follow at the","title":"Sooryaprabha Convention Centre","time":"12:30PM","address":"Mannanthala, Thiruvananthapuram","href":"https://maps.app.goo.gl/dwpdAW2Uzjs1xFCW9","embed":"https://www.google.com/maps?q=8.565688,76.9440848&z=16&output=embed","action":"Directions to reception"})
                               ]
                             }),
                           ],

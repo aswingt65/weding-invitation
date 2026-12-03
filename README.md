@@ -2,18 +2,18 @@
 
 Customized invitations for Dr. Anthea Judy Gilbert and Dr. Arun Joy Thomas. The original design was captured from https://sandra-mary-harison.vercel.app/ on 20 October 2026.
 
-## Two invitations in one deployment
+## Bride invitation deployment
 
-| Path | Invitation | Source |
+| Availability | Invitation | Source |
 | --- | --- | --- |
-| `/` | Existing bride card, unchanged | `src/index.html`, `src/invitation.js`, `src/styles.css` |
-| `/groom` | Arun's blue-white opening and mist-blue invitation | `src/groom/index.html`, `src/groom/invitation.js`, `src/groom/styles.css` |
+| Deployed at `/` | Bride card | `src/index.html`, `src/invitation.js`, `src/styles.css` |
+| Kept in this repository only | Groom card | `src/groom/index.html`, `src/groom/invitation.js`, `src/groom/styles.css` |
 
-Both paths are built together. `vercel.json` routes `/groom` and `/groom/` to the groom document, so a second project or branch is unnecessary. The groom document loads its own page JavaScript and stylesheet; the fonts, angel artwork, music, and common runtime assets are shared. Sharing either invitation uses its current URL.
+The build and Vercel deployment contain only the bride card. The groom document, client code, styling, and its artwork remain safely available under `src/groom` and `src/assets`, but no groom route or groom-specific assets are emitted to `dist/`.
 
 The groom card lists Arun first and says “our beloved son”; the sign-off is “Aswin George Thomas”. Its contact card contains Mr. Thomas K John and Mrs. Jessy K George with `9497816261` and `9497331582`. Only this card restores “Trinity (Medical College) Mar Thoma Syrian Church”; the bride retains “Trinity Medical College Church”.
 
-The groom opening uses the supplied blue-white glitter artwork, a matching blue A&A wax seal, original mirrored Cupids, soft sheen and edge glints. A wide background adaptation serves landscape screens. The invitation interior uses the supplied pale-blue artwork in `src/assets/groom-letter-blue.jpg`, slate-blue text, rounded ivory cards and muted champagne borders, with the large outer panels removed. The continuous background moves gently with scroll progress, with twelve small floating white sparkles. Reduced-motion preferences disable image drift, scroll parallax and sparkles. Keyboard opening and compact phone-sized music controls remain. All artwork is bundled locally; opening asset sources and generation prompts are in `src/assets/groom-blue-cover.md`.
+The groom opening uses the supplied blue-white glitter artwork, a matching blue A&A wax seal, original mirrored Cupids, soft sheen and edge glints. A wide background adaptation serves landscape screens. The invitation interior uses the supplied pale-blue artwork in `src/assets/groom-letter-blue.jpg`, slate-blue text, rounded ivory cards and muted champagne borders, with the large outer panels removed. The continuous background moves gently with scroll progress, with twelve small floating white sparkles. Ivory, champagne and pale blush petals begin falling after the opening reveal, with gentle sway and turning; the effect uses 12 petals on phones and 18 on larger screens and never blocks clicks. Reduced-motion preferences disable image drift, scroll parallax, sparkles and falling petals. Keyboard opening and compact phone-sized music controls remain. These assets are retained locally and excluded from deployment.
 
 To edit groom content, keep both `src/groom/index.html` (initial HTML) and `src/groom/invitation.js` (client rendering) synchronized to avoid hydration mismatches. Edit only `src/groom/styles.css` for groom theme changes. The build appends these overrides to a copy of the base CSS without modifying the bride stylesheet. Run `npm run build` and `npm run verify` after editing. Restart an already-running server once after this routing update.
 
@@ -24,12 +24,12 @@ The opened bride invitation now uses the supplied ivory marble, pearl, ribbon, a
 - Scripture: “Therefore what God has joined together, let no one separate.” — Mark 10:9.
 - Engagement: Saturday, 26 December 2026, 11:00 AM, Holy Family Roman Catholic Church, Mukkad, Kollam. Reception at the same venue, 12pm–9pm.
 - Wedding: Wednesday, 30 December 2026, 11:11 AM, Trinity Medical College Church, Thiruvananthapuram.
-- Wedding reception: Sooryaprabha Convention Centre, Mannanthala, Thiruvananthapuram. Separate church/reception location cards each have their own map and the supplied directions link.
+- Wedding reception: Sooryaprabha Convention Centre, Mannanthala, Thiruvananthapuram, at 12:30PM. Separate church/reception location cards each have their own map and the supplied directions link.
 - Both countdown targets include the `+05:30` timezone offset.
 - Updated family details, sharing text, page title, and social metadata. The Contact Us section contains only the bride's parents, with two independent telephone links.
 - Both bride and groom details also show two individual tap-to-call phone links with the +91 country code.
 - The transparent angel image is also the browser tab icon.
-- The old family-meeting photo/caption is commented out in `src/invitation.js` for later replacement. The image remains available in `reference/proposel.jpeg`. The old photograph is also removed from active social metadata.
+- The supplied portrait is shown in the engagement section as `src/assets/anthea-arun-portrait.jpg`. The old sample photograph remains removed from active content and social metadata.
 
 The two opening-screen Cupids have been replaced with the supplied angel-and-heart design, prepared as a transparent PNG. The existing 48px mobile / 64px desktop containers, mirrored right-hand image, four-second floating/rocking animation, and right-side half-second delay are retained.
 
@@ -46,7 +46,7 @@ cd C:\Users\ASUS\Desktop\AI\wedding-invitation
 npm run dev
 ```
 
-Open http://localhost:3000 for the bride card or http://localhost:3000/groom for the groom card. Stop the server with Ctrl+C.
+Open http://localhost:3000 for the bride card. The local server intentionally returns 404 for `/groom`, matching deployment. Stop the server with Ctrl+C.
 
 After editing, stop and rerun `npm run dev`, or run `npm run build` in a second terminal and refresh the browser.
 

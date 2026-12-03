@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const bride = await fs.readFile('dist/index.html', 'utf8');
-const groom = await fs.readFile('dist/groom/index.html', 'utf8');
+const groom = await fs.readFile('src/groom/index.html', 'utf8');
 const client = (await fs.readFile('src/groom/invitation.js', 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
 for (const value of [
   'our beloved son', 'Aswin George Thomas', 'Parents of the groom',
@@ -32,5 +32,12 @@ for (const [source, built] of [
   ['src/invitation.js', 'dist/_next/static/chunks/app/page-d58aa943c3352356.js'],
   ['src/styles.css', 'dist/_next/static/css/ca116a08f154ead5.css'],
 ]) assert.deepEqual(await fs.readFile(built), await fs.readFile(source), `Bride output changed: ${built}`);
-for (const file of ['dist/_next/static/chunks/app/groom-page.js', 'dist/_next/static/css/groom.css']) await fs.access(file);
-console.log('Verified groom content, name order, separate assets/routes, and unchanged bride output.');
+for (const file of [
+  'dist/groom/index.html',
+  'dist/_next/static/chunks/app/groom-page.js',
+  'dist/_next/static/css/groom.css',
+]) await assert.rejects(fs.access(file), `Groom deployment artifact present: ${file}`);
+for (const file of await fs.readdir('dist/assets')) {
+  assert.ok(!file.startsWith('groom-'), `Groom asset present in deployment: ${file}`);
+}
+console.log('Verified groom source is preserved locally and excluded from the bride deployment.');

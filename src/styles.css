@@ -2771,6 +2771,15 @@ section > div > .venue-location { margin-top: 3rem; }
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+.venue-location-time {
+  margin-top: 0.5rem;
+  color: #715a3f;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
 .venue-location-address {
   margin-top: 0.75rem;
   color: #6d665c;
@@ -2778,6 +2787,22 @@ section > div > .venue-location { margin-top: 3rem; }
   font-size: 0.8rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+.invitation-photo {
+  width: min(100%, 22rem);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #8b735540;
+  border-radius: 1.5rem;
+  background: #fffdf9;
+  box-shadow: 0 16px 34px #5d4b3526;
+}
+.invitation-photo-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 68%;
 }
 .venue-location-map {
   display: block;

@@ -25,6 +25,8 @@ for (const value of [
   'Holy Family Roman Catholic Church',
   'Trinity Medical College Church',
   'Sooryaprabha Convention Centre',
+  '12:30PM',
+  '/assets/anthea-arun-portrait.jpg',
   'https://maps.app.goo.gl/9XNfZS7HpaZpu4T96',
   'https://maps.app.goo.gl/gGeWqZYqqkfbE4QLA',
   'https://maps.app.goo.gl/dwpdAW2Uzjs1xFCW9',
@@ -49,5 +51,6 @@ for (const number of ['9207148109', '9446590351', '9497816261', '9497331582']) {
   assert.ok(html.includes(`tel:+91${number}`), `Missing separate call link: ${number}`);
 }
 assert.match(html, /<link\b(?=[^>]*rel="icon")(?=[^>]*href="\/assets\/angel-silhouette\.png")[^>]*>/, 'Missing angel favicon');
+await fs.access('dist/assets/anthea-arun-portrait.jpg');
 console.log(`Verified ${manifest.resources.length} reference files and ${Object.keys(images).length} image variants; all present in the build.`);
 console.log('Verified customized content, separate venue links, phone links, and India-time countdown targets.');
